@@ -32,12 +32,18 @@
 	# Caddy сам выбирает порядок, и общий заголовок мог бы перезаписать
 	# частный. Матчеры взаимоисключающие — порядок неважен.
 	#
-	# Исключение одно: пример приглашения в портфолио (`/invite/m.html`) на
+	# Первое исключение: пример приглашения в портфолио (`/invite/m.html`) на
 	# компьютере показывается в рамке телефона — страницей `/invite/` того же
 	# сайта, через <iframe>. Ему разрешён показ в рамке ТОЛЬКО своего домена
 	# (`frame-ancestors 'self'`, `SAMEORIGIN`); всё остальное — как везде.
+	#
+	# Второе исключение: тест «Дневник эмоций» (`/opros/`, 18 декабря 2026)
+	# отправляет ответы в Google Apps Script. Поэтому его `connect-src`
+	# дополнительно пускает `script.google.com` и `script.googleusercontent.com`
+	# (туда Google переадресует ответ). Только этот путь; остальное как везде.
 	@framable path /invite/m.html
-	@everything not path /invite/m.html
+	@survey path /opros /opros/*
+	@everything not path /invite/m.html /opros /opros/*
 
 	header @everything {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
@@ -59,6 +65,16 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	header @survey {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
 
@@ -109,9 +125,9 @@
 
 	# HTML и манифест раскадровки обязаны каждый раз перепроверяться, иначе
 	# новая сборка не дойдёт до посетителя. `*.html` накрывает все страницы
-	# обоих сайтов (у дизайнера их несколько), `/` и `/ph/` — их «голые»
-	# адреса, где имени файла в пути нет.
-	@html path / /ph/ *.html /ph/storyboard/manifest.json
+	# обоих сайтов (у дизайнера их несколько), `/`, `/ph/` и `/opros/` — их
+	# «голые» адреса, где имени файла в пути нет.
+	@html path / /ph/ /opros/ *.html /ph/storyboard/manifest.json
 	header @html Cache-Control "public, max-age=0, must-revalidate"
 
 	# ── ОТДАЧА ───────────────────────────────────────────────────────────
