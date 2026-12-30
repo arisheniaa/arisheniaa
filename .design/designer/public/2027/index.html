@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Вытяни открытку на 2027 год</title>
+<meta name="description" content="Восемь открыток, под одной твое предсказание на 2027 год. Одна открытка в день.">
+<meta property="og:title" content="Вытяни открытку на 2027 год">
+<meta property="og:description" content="Восемь открыток, под одной твое предсказание. Одна открытка в день.">
+<meta property="og:image" content="https://arisheniaa.ru/2027/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://arisheniaa.ru/2027/"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arisheniaa.ru/2027/">
+<meta name="theme-color" content="#B7D3F2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/KDisplay-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Вытяни открытку</h1>
+    <p id="lead">Под одной из них твое предсказание на 2027 год</p>
+  </header>
+  <div id="table" role="group" aria-label="Восемь открыток рубашкой вверх"></div>
+  <footer><a href="https://t.me/byarisheniaa">Канал arisheniaa в Telegram</a></footer>
+</main>
+
+<section id="open" hidden role="dialog" aria-modal="true" aria-label="Твое предсказание">
+  <div id="stage"><div id="flip">
+    <div class="face backface"></div>
+    <div class="face front"><canvas id="live" width="1080" height="1512" aria-hidden="true"></canvas><img id="save-img" alt=""></div>
+  </div></div>
+  <p id="said" class="sr" aria-live="polite"></p>
+  <div id="actions">
+    <div class="btns">
+      <button id="share" class="btn main" type="button">Отправить</button>
+      <button id="save" class="btn" type="button">Сохранить</button>
+    </div>
+    <p id="note">Новую открытку можно вытянуть завтра</p>
+    <button id="back" class="link" type="button">Вернуться к открыткам</button>
+  </div>
+</section>
+<noscript><p style="padding:24px">Чтобы вытянуть открытку, включи JavaScript в браузере.</p></noscript>
+<script src="cards.js"></script>
+<script src="predictions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
