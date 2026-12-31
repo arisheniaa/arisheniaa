@@ -3,7 +3,6 @@
   const PREDICTIONS = window.PREDICTIONS.map((x) => `${window.LEAD(x)} ${x[1]}`), PICS = window.PREDICTIONS.map((x) => x[0]);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
-  const SITE = 'https://arisheniaa.ru/2027/';
 
   /* Память: сегодняшняя открытка и уже выпавшие предсказания. Без доступа к памяти сайт тоже работает. */
   let mem = { day: '', card: '', n: -1, seen: [] };
@@ -28,7 +27,6 @@
 
   function refresh() {
     const has = drawn();
-    $('lead').textContent = has ? 'Твоя открытка на сегодня уже открыта. Следующую можно вытянуть завтра' : 'Под одной из них твое предсказание на 2027 год';
     buttons.forEach((b, i) => {
       const mine = has && b.dataset.id === mem.card;
       b.classList.toggle('mine', mine); b.disabled = has && !mine; b.classList.remove('gone');
@@ -52,13 +50,12 @@
   let raf = 0, blob = null, last = null;
   async function show(btn) {
     if (busy) return; busy = true;
-    last = btn; const id = mem.card, text = PREDICTIONS[mem.n], o = { text: window.PREDICTIONS[mem.n][1], lead: window.LEAD(window.PREDICTIONS[mem.n]), look: mem.n % 3, pic: await picOf(mem.n), sign: 'arisheniaa.ru/2027' }; busy = false;
+    last = btn; const id = mem.card, text = PREDICTIONS[mem.n], o = { text: window.PREDICTIONS[mem.n][1], lead: window.LEAD(window.PREDICTIONS[mem.n]), look: mem.n % 3, pic: await picOf(mem.n) }; busy = false;
     const box = $('open'), flip = $('flip'), live = $('live').getContext('2d');
     Cards.fortune(live, { ...o, p: 0.12 });
     blob = null; Cards.fortune(bx, { ...o, p: 0.12 });
     big.toBlob((b) => { blob = b; const im = $('save-img'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); im.alt = text; }, 'image/png');
     const old = document.querySelector('.backface'); old.replaceChildren(backOfCache(id));
-    $('note').textContent = 'Новую открытку можно вытянуть завтра';
     box.hidden = false; document.querySelector('main').inert = true;
     const from = btn.getBoundingClientRect(), to = $('stage').getBoundingClientRect(); btn.classList.add('gone');
     if (calm) flip.style.transform = 'rotateY(180deg)';
@@ -73,7 +70,7 @@
       requestAnimationFrame(() => (box.style.backgroundColor = 'var(--sky)'));
       await a.finished.catch(() => {}); box.classList.remove('start');
     }
-    $('said').textContent = 'Твое предсказание: ' + text; $('share').focus({ preventScroll: true });
+    $('said').textContent = 'Твое предсказание: ' + text; $('save').focus({ preventScroll: true });
     if (!calm) { // оживает после переворота; 30 кадров хватает и бережет батарею
       const t0 = performance.now() - 0.12 * seconds * 1000; let prev = 0;
       const tick = (t) => { raf = requestAnimationFrame(tick); if (t - prev < 32 || document.hidden) return; prev = t; Cards.fortune(live, { ...o, p: ((t - t0) / 1000 / seconds) % 1 }); };
@@ -90,19 +87,14 @@
   });
 
   const file = () => new File([blob], 'otkrytka-2027.png', { type: 'image/png' });
-  $('save').addEventListener('click', () => {
+  // На айфоне скачивание из браузера и Телеграма ненадежно, поэтому открываем системное окно с пунктом «Сохранить изображение»
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  $('save').addEventListener('click', async () => {
     if (!blob) return;
+    if (ios && navigator.canShare && navigator.canShare({ files: [file()] })) {
+      try { await navigator.share({ files: [file()] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
     const a = document.createElement('a'); a.href = $('save-img').src; a.download = 'otkrytka-2027.png'; a.click();
-    $('note').textContent = 'Если картинка не сохранилась, зажми открытку пальцем и выбери «Сохранить»';
-  });
-  $('share').addEventListener('click', async () => {
-    const text = `Мое предсказание на 2027: ${PREDICTIONS[mem.n]}. Вытяни свое:`;
-    try {
-      if (navigator.share) {
-        const f = blob && { files: [file()], text: `${text} ${SITE}` };
-        await navigator.share(f && navigator.canShare && navigator.canShare(f) ? f : { text, url: SITE });
-      } else { await navigator.clipboard.writeText(`${text} ${SITE}`); $('note').textContent = 'Текст и ссылка скопированы, вставь их в чат'; }
-    } catch (e) { if (e.name !== 'AbortError') $('note').textContent = 'Скопируй ссылку и отправь друзьям: arisheniaa.ru/2027'; }
   });
   refresh();
 })();

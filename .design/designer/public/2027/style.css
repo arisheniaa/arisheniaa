@@ -4,8 +4,7 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--sky);color:var(--wine);font-family:KText,Georgia,serif;font-size:18px;line-height:1.4;min-height:100dvh;overflow-x:hidden}
 main{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,4.5dvh,56px) 16px max(18px,env(safe-area-inset-bottom))}
 header{text-align:center}
-h1{font:400 clamp(42px,min(12vw,10dvh),104px)/.98 KDisplay,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
-#lead{margin:12px auto 0;max-width:32ch;font-size:clamp(17px,2.2vw,21px);text-wrap:balance}
+h1{font:400 clamp(36px,min(10vw,8.5dvh),84px)/1.04 KDisplay,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
 #table{flex:1;width:100%;max-width:1180px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:12px 10px;padding:22px 0}
 .card{appearance:none;border:0;padding:0;background:none;width:var(--card);aspect-ratio:5/7;border-radius:6px;cursor:pointer;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0));transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .3s;-webkit-tap-highlight-color:transparent}
 .card canvas{display:block;width:100%;height:100%;border-radius:6px;box-shadow:0 1px 1px #2b0d1e33,0 10px 22px -8px #2b0d1e66}
@@ -16,10 +15,6 @@ h1{font:400 clamp(42px,min(12vw,10dvh),104px)/.98 KDisplay,Georgia,serif;letter-
 .card.gone{visibility:hidden}
 @keyframes deal{from{transform:translate(var(--fx),60vh) rotate(24deg)}}
 .deal .card{animation:deal .7s cubic-bezier(.16,.9,.25,1) backwards;animation-delay:calc(var(--i)*55ms)}
-footer a,.link{color:var(--wine);text-underline-offset:4px;text-decoration-thickness:1px;font:inherit;font-size:17px}
-footer a{display:inline-block;padding:10px}
-footer a:hover,.link:hover{color:var(--red)}
-a:focus-visible,.link:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 
 #open{position:fixed;inset:0;z-index:5;background:var(--sky);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(12px,2.4dvh,24px);padding:16px 16px max(14px,env(safe-area-inset-bottom));overflow:auto;transition:background-color .35s}
 #open[hidden]{display:none}
@@ -32,15 +27,11 @@ a:focus-visible,.link:focus-visible,.btn:focus-visible{outline:3px solid var(--r
 #save-img{opacity:.011;-webkit-touch-callout:default}
 #actions{text-align:center;display:grid;justify-items:center;gap:10px;transition:opacity .35s}
 #open.start #actions{opacity:0;pointer-events:none}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.btn{font:inherit;font-size:18px;min-height:48px;padding:10px 22px;border-radius:8px;border:2px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;transition:transform .12s}
-.btn.main{background:var(--wine);color:var(--cream)}
-.btn:hover{background:var(--cream);color:var(--wine)}.btn.main:hover{background:var(--red);border-color:var(--red);color:var(--cream)}
-.btn:active{transform:scale(.97)}
-.link{background:none;border:0;cursor:pointer;text-decoration:underline;padding:8px}
-#note{font-size:17px;max-width:36ch}
+#save{font:inherit;font-size:17px;min-height:44px;padding:8px 14px;border:0;background:none;color:var(--wine);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+#back{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--wine);cursor:pointer}
+#save:hover,#back:hover{color:var(--red)}
+#save:focus-visible,#back:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (min-width:900px) and (min-height:521px){:root{--card:min(14.4vw,34dvh,270px)}#table{max-width:none;flex-wrap:nowrap;gap:0}.card{margin-inline:calc(var(--card)*-.115);flex:none}.card canvas{border-radius:8px}.card:hover:not(:disabled),.card:focus-visible{z-index:2}}
-@media (max-width:430px){.btn{padding:10px 15px;font-size:17px}}
 @media (orientation:landscape) and (max-height:520px){#open{flex-direction:row;gap:28px}#stage{height:88dvh}:root{--card:min(10.5vw,34dvh)}#table{gap:6px;flex-wrap:nowrap}h1{font-size:38px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
