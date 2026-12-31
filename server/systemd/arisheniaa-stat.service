@@ -1,0 +1,9 @@
+[Unit]
+Description=Счетчик страницы arisheniaa.ru/2027
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/arisheniaa-site/stat/count.py
+TimeoutStartSec=60
+Nice=10

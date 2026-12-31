@@ -1,6 +1,6 @@
 (async () => {
   const $ = (id) => document.getElementById(id), { list, draw, W, H, seconds } = Cards, KEY = 'ny2027-2';
-  const PREDICTIONS = window.PREDICTIONS.map((x) => `${window.LEAD(x)} ${x[1]}`), PICS = window.PREDICTIONS.map((x) => x[0]);
+  const PREDICTIONS = window.PREDICTIONS.map((x) => `${window.LEAD(x)} ${x[1]}`.trim()), PICS = window.PREDICTIONS.map((x) => x[0]);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
 
@@ -8,6 +8,9 @@
   let mem = { day: '', card: '', n: -1, seen: [] };
   try { mem = { ...mem, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+  /* Счетчик: пустой запрос к своему же серверу, без имен и куки. new = первый раз в этом браузере, open = вытянуто предсказание. */
+  const hit = (q) => fetch('hit.txt?' + q, { cache: 'no-store', keepalive: true }).catch(() => {});
+  hit(mem.been ? 'visit' : 'visit&new'); mem.been = 1; store();
   const drawn = () => mem.day === today && PREDICTIONS[mem.n] && list.some((c) => c.id === mem.card);
 
   await Promise.race([Promise.all([Cards.ready(), Cards.fortuneReady()]), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
@@ -39,7 +42,7 @@
       let left = PREDICTIONS.map((_, i) => i).filter((i) => !mem.seen.includes(i));
       if (!left.length) { mem.seen = []; left = PREDICTIONS.map((_, i) => i); }
       const n = left[Math.floor(Math.random() * left.length)];
-      mem = { day: today, card: id, n, seen: [...mem.seen, n] }; store();
+      mem = { ...mem, day: today, card: id, n, seen: [...mem.seen, n] }; store(); hit('open=' + (n + 1));
     }
     show(btn);
   }

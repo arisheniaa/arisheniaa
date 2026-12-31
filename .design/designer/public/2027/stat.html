@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Счетчик предсказаний</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#B7D3F2;color:#6B1226;font:20px/1.35 KForum,Georgia,serif;padding:40px 20px 60px}
+main{max-width:640px;margin:0 auto}
+h1{font-weight:400;font-size:38px;line-height:1.1}
+h2{font-weight:400;font-size:27px;margin:44px 0 10px}
+dl{display:grid;gap:18px;margin-top:28px}
+dl div{display:flex;align-items:baseline;gap:16px}
+dt{order:2}dd{font-size:68px;line-height:1;min-width:2.1ch}
+table{width:100%;border-collapse:collapse}
+th,td{font-weight:400;text-align:right;padding:9px 0;border-bottom:1px solid #6b122633}
+th:first-child,td:first-child{text-align:left}
+ol{list-style:none;padding:0}li{display:flex;gap:16px;padding:9px 0;border-bottom:1px solid #6b122633}li b{font-weight:400;min-width:2.4ch;text-align:right}
+</style>
+</head>
+<body>
+<main>
+  <h1>Счетчик предсказаний</h1>
+  <p id="msg" role="status">Загружаю</p>
+  <div id="data" hidden>
+    <dl><div><dt>заходов на сайт</dt><dd id="v"></dd></div><div><dt>разных гостей</dt><dd id="p"></dd></div><div><dt>открыто предсказаний</dt><dd id="o"></dd></div></dl>
+    <h2>По дням</h2>
+    <table><thead><tr><th>День</th><th>Заходы</th><th>Гости</th><th>Открыто</th></tr></thead><tbody id="days"></tbody></table>
+    <h2>Что выпадает чаще</h2>
+    <ol id="top"></ol>
+  </div>
+</main>
+<script src="predictions.js"></script>
+<script src="stat.js"></script>
+</body>
+</html>

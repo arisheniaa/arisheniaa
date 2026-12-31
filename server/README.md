@@ -73,3 +73,10 @@ done
 
 Раздел в `DEPLOY.md` помечен историческим. Если доски когда-нибудь вернутся,
 строка там готова, и тогда её надо будет применить.
+
+## Счетчик страницы /2027/
+
+`stat/count.py` раз в минуту (`arisheniaa-stat.timer`) читает журнал контейнера, считает
+запросы к `/2027/hit.txt` и пишет `stat/counts.json` и копию `site/root/2027/stat.json`.
+Смотреть: `https://arisheniaa.ru/2027/stat.html`. IP не сохраняются. Снять счетчик:
+`systemctl disable --now arisheniaa-stat.timer`.

@@ -7,11 +7,11 @@ window.STARS = [{"d":"M12 -74Q10 -75 7 -73Q5 -71 4 -68Q3 -65 2 -62Q0 -60 -1 -57Q
   const path = STARS.map((s) => new Path2D(s.d));
   // [звезда, x, y, размер]; места как на рефе, с поправкой на пропорции открытки
   const LOOK = [
-    { c: GOLD, s: [[6, 150, 14, .62], [1, 900, 172, 1], [0, 392, 196, 1], [17, 44, 420, 1], [3, 962, 560, 1], [3, 92, 760, .8], [4, 990, 1158, 1], [4, 12, 1130, 1], [5, 600, 1236, 1], [6, 214, 1318, 1], [7, 836, 1352, 1]] },
-    { c: BLUE, s: [[20, 446, 14, .62], [16, 200, 214, 1], [17, 736, 190, 1], [19, 956, 500, 1], [18, 104, 640, 1], [20, 26, 1150, .7], [21, 940, 1194, 1], [20, 486, 1262, .9], [22, 160, 1366, 1], [23, 800, 1378, 1]] },
-    { c: GOLD, s: [[9, 122, 160, 1], [10, 934, 146, 1], [11, 560, 170, .9], [12, 96, 700, 1], [12, 992, 610, .85], [13, 948, 1236, 1], [14, 300, 1270, .92], [15, 778, 1374, 1]] }
+    { c: GOLD, s: [[6, 150, 14, .62], [1, 900, 172, 1], [0, 392, 196, 1], [17, 44, 420, 1], [3, 962, 560, 1], [3, 92, 760, .8], [4, 990, 1158, 1], [4, 12, 1130, 1], [5, 600, 1276, 1], [6, 214, 1358, 1], [7, 836, 1392, 1]] },
+    { c: BLUE, s: [[20, 446, 14, .62], [16, 200, 214, 1], [17, 736, 190, 1], [19, 956, 500, 1], [18, 104, 640, 1], [20, 26, 1150, .7], [21, 984, 1236, 1], [20, 486, 1302, .9], [22, 160, 1406, 1], [23, 800, 1418, 1]] },
+    { c: GOLD, s: [[9, 122, 160, 1], [10, 934, 146, 1], [11, 560, 170, .9], [12, 96, 700, 1], [12, 992, 610, .85], [13, 948, 1276, 1], [14, 300, 1310, .92], [15, 778, 1414, 1]] }
   ];
-  const DOTS = [[470, 60], [640, 318], [990, 372], [268, 420], [86, 560], [990, 800], [300, 1130], [470, 1090], [820, 1180], [436, 1420], [930, 1430], [80, 1240]];
+  const DOTS = [[470, 60], [640, 70], [990, 372], [120, 420], [86, 560], [990, 800], [300, 1130], [92, 1040], [820, 1180], [436, 1420], [930, 1430], [80, 1240]];
   let paper;
   function linen() { // тонкая фактура холста, как на рефе
     if (paper) return paper; paper = document.createElement('canvas'); paper.width = W; paper.height = H;
@@ -45,24 +45,25 @@ window.STARS = [{"d":"M12 -74Q10 -75 7 -73Q5 -71 4 -68Q3 -65 2 -62Q0 -60 -1 -57Q
       if (ls && best < 30) break;
     }
     if (!ls) ls = [words];
-    const lh = s * 1.24; let y = cy - ((ls.length - 1) * lh) / 2 + s * 0.35; const top = y - s * 0.72; c.fillStyle = RED; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    const lh = s * 1.24; let y = cy - ((ls.length - 1) * lh) / 2 + s * 0.35; c.fillStyle = RED; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
     for (const l of ls) { let x = (W - l.reduce((a, w, i) => a + w.w + gapOf(s, l, i), 0)) / 2; l.forEach((w, i) => { set(s); c.fillText(w.t, x, y); x += w.w + gapOf(s, l, i); }); y += lh; }
-    c.textAlign = 'center'; return top;
+    c.textAlign = 'center';
   }
-  Cards.fortune = (c, { p = 0, text = '', lead = '', pic, look = 0, sign }) => {
+  Cards.fortune = (c, { p = 0, text = '', lead = '', pic, look = 0 }) => {
     const L = LOOK[look % 3]; c.save(); c.drawImage(linen(), 0, 0); c.lineJoin = 'round';
     c.fillStyle = L.c; DOTS.forEach(([x, y], i) => { c.globalAlpha = 0.55 + 0.45 * sin(p + i / 5); c.beginPath(); c.arc(look % 3 ? W - x : x, y, 4 + (i % 3), 0, TAU); c.fill(); }); c.globalAlpha = 1;
     L.s.forEach(([n, x, y, k], i) => {
       const z = k * (1 + 0.05 * sin(p * 2 + i * 0.37)); c.save(); c.translate(x, y); c.rotate(0.05 * sin(p + i * 0.29)); c.scale(z, z);
       if (STARS[n].l) { c.clip(path[n]); c.strokeStyle = L.c; c.lineWidth = 15; c.stroke(path[n]); } else c.fill(path[n]); c.restore();
     });
-    if (pic && pic.width) {
-      const k = Math.min(520 / pic.width, 430 / pic.height), w = pic.width * k, h = pic.height * k;
-      c.save(); c.translate(W / 2, 730); c.rotate(0.018 * sin(p)); c.globalCompositeOperation = 'multiply'; c.drawImage(pic, -w / 2, -h, w, h); c.restore();
+    // сверху начало фразы, под ним рисунок, внизу само предсказание
+    const up = lead ? 0 : -30, has = pic && pic.width;
+    if (lead) { c.fillStyle = RED; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `${FONTS.base[1]} 58px ${FONTS.base[0]}, sans-serif`; c.fillText(lead, W / 2, has ? 368 : 640); }
+    if (has) {
+      const k = Math.min(520 / pic.width, (lead ? 400 : 430) / pic.height), w = pic.width * k, h = pic.height * k;
+      c.save(); c.translate(W / 2, 815 + up); c.rotate(0.018 * sin(p)); c.globalCompositeOperation = 'multiply'; c.drawImage(pic, -w / 2, -h, w, h); c.restore();
     }
-    const cy = pic && pic.width ? 974 : 782, top = rich(c, text, cy);
-    if (lead) { c.font = `${FONTS.base[1]} 54px ${FONTS.base[0]}, sans-serif`; c.fillText(lead, W / 2, top - 44); }
-    if (sign) { c.font = `${FONTS.base[1]} 25px ${FONTS.base[0]}, sans-serif`; c.fillText(sign, W / 2, 1474); }
+    rich(c, text, has ? 1004 + up : 800);
     c.restore();
   };
   Cards.fortuneReady = () => Promise.all([FONTS.base].flatMap((f) => ['Ая', '27a'].map((t) => document.fonts.load(`${f[1]} 60px ${f[0]}`, t))));
