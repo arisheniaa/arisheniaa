@@ -20,12 +20,12 @@ window.STARS = [{"d":"M12 -74Q10 -75 7 -73Q5 -71 4 -68Q3 -65 2 -62Q0 -60 -1 -57Q
     return paper;
   }
   /* Шрифты: base для текста, pen для слов между *звездочками*. [имя, жирность, размер относительно текста] */
-  const FONTS = Cards.fortuneFonts = { base: ['KBase', 400, 1] };
+  const FONTS = Cards.fortuneFonts = { base: ['KForum', 400, 1] };
   function rich(c, text, cy) {
     const words = text.split(' ').map((t) => ({ t }));
     const set = (s) => { const f = FONTS.base; c.font = `${f[1]} ${s * f[2]}px ${f[0]}, sans-serif`; };
     const gapOf = (s, l, i) => i === l.length - 1 ? 0 : s * 0.27;
-    let s = 68, ls;
+    let s = 78, ls;
     for (; s > 34; s -= 2) {
       words.forEach((w) => { set(s); w.w = c.measureText(w.t).width; }); const len = (l) => l.reduce((a, w, i) => a + w.w + gapOf(s, l, i), 0);
       // перебираем все разбивки до трех строк и берем самую ровную и осмысленную
@@ -45,7 +45,7 @@ window.STARS = [{"d":"M12 -74Q10 -75 7 -73Q5 -71 4 -68Q3 -65 2 -62Q0 -60 -1 -57Q
       if (ls && best < 30) break;
     }
     if (!ls) ls = [words];
-    const lh = s * 1.4; let y = cy - ((ls.length - 1) * lh) / 2 + s * 0.35; const top = y - s * 0.72; c.fillStyle = RED; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    const lh = s * 1.24; let y = cy - ((ls.length - 1) * lh) / 2 + s * 0.35; const top = y - s * 0.72; c.fillStyle = RED; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
     for (const l of ls) { let x = (W - l.reduce((a, w, i) => a + w.w + gapOf(s, l, i), 0)) / 2; l.forEach((w, i) => { set(s); c.fillText(w.t, x, y); x += w.w + gapOf(s, l, i); }); y += lh; }
     c.textAlign = 'center'; return top;
   }
@@ -61,7 +61,7 @@ window.STARS = [{"d":"M12 -74Q10 -75 7 -73Q5 -71 4 -68Q3 -65 2 -62Q0 -60 -1 -57Q
       c.save(); c.translate(W / 2, 730); c.rotate(0.018 * sin(p)); c.globalCompositeOperation = 'multiply'; c.drawImage(pic, -w / 2, -h, w, h); c.restore();
     }
     const cy = pic && pic.width ? 974 : 782, top = rich(c, text, cy);
-    if (lead) { c.font = `${FONTS.base[1]} 46px ${FONTS.base[0]}, sans-serif`; c.fillText(lead, W / 2, top - 44); }
+    if (lead) { c.font = `${FONTS.base[1]} 54px ${FONTS.base[0]}, sans-serif`; c.fillText(lead, W / 2, top - 44); }
     if (sign) { c.font = `${FONTS.base[1]} 25px ${FONTS.base[0]}, sans-serif`; c.fillText(sign, W / 2, 1474); }
     c.restore();
   };

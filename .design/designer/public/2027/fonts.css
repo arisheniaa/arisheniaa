@@ -6,5 +6,5 @@
 @font-face{font-family:KScript;src:url(fonts/KScript-latin.woff2) format('woff2');font-display:swap;unicode-range:U+20-3FF,U+2000-2BFF}
 @font-face{font-family:KCond;src:url(fonts/KCond-cyrillic.woff2) format('woff2');font-display:swap;unicode-range:U+400-45F}
 @font-face{font-family:KCond;src:url(fonts/KCond-latin.woff2) format('woff2');font-display:swap;unicode-range:U+20-3FF,U+2000-2BFF}
-@font-face{font-family:KBase;src:url(fonts/KBase-cyrillic.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+400-45F}
-@font-face{font-family:KBase;src:url(fonts/KBase-latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20-3FF,U+2000-2BFF}
+@font-face{font-family:KForum;src:url(fonts/KForum-cyrillic.woff2) format('woff2');font-display:swap;unicode-range:U+400-45F}
+@font-face{font-family:KForum;src:url(fonts/KForum-latin.woff2) format('woff2');font-display:swap;unicode-range:U+20-3FF,U+2000-2BFF}
