@@ -1,5 +1,6 @@
 (async () => {
-  const $ = (id) => document.getElementById(id), { list, draw, W, H, seconds } = Cards, KEY = 'ny2027';
+  const $ = (id) => document.getElementById(id), { list, draw, W, H, seconds } = Cards, KEY = 'ny2027-2';
+  const PREDICTIONS = window.PREDICTIONS.map((x) => `${window.LEAD(x)} ${x[1]}`), PICS = window.PREDICTIONS.map((x) => x[0]);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
   const SITE = 'https://arisheniaa.ru/2027/';
@@ -10,7 +11,7 @@
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
   const drawn = () => mem.day === today && PREDICTIONS[mem.n] && list.some((c) => c.id === mem.card);
 
-  await Promise.race([Cards.ready(), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+  await Promise.race([Promise.all([Cards.ready(), Cards.fortuneReady()]), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
 
   const table = $('table'), tilt = [-5, 3, -2, 6, 4, -6, 2, -3], lift = [6, -8, 4, -2, -6, 8, -4, 5];
   const order = ['romb', 'shary', 'marka', 'klin', 'shashki', 'zvezda', 'goroh', 'poloska'].map((id) => list.find((c) => c.id === id));
@@ -45,12 +46,16 @@
     show(btn);
   }
 
+  /* Рисунок грузим только для выпавшей карточки. Не успел за 4 секунды, показываем без него. */
+  const picOf = (n) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); setTimeout(() => ok(im.complete && im.naturalWidth ? im : null), 4000); im.src = `pics/${PICS[n]}.webp`; });
+  let busy = false;
   let raf = 0, blob = null, last = null;
   async function show(btn) {
-    last = btn; const id = mem.card, text = PREDICTIONS[mem.n], o = { mode: 'fortune', text, sign: 'arisheniaa.ru/2027' };
+    if (busy) return; busy = true;
+    last = btn; const id = mem.card, text = PREDICTIONS[mem.n], o = { text: window.PREDICTIONS[mem.n][1], lead: window.LEAD(window.PREDICTIONS[mem.n]), look: mem.n % 3, pic: await picOf(mem.n), sign: 'arisheniaa.ru/2027' }; busy = false;
     const box = $('open'), flip = $('flip'), live = $('live').getContext('2d');
-    draw(live, id, { ...o, p: 0.12 });
-    blob = null; draw(bx, id, { ...o, p: 0.12 });
+    Cards.fortune(live, { ...o, p: 0.12 });
+    blob = null; Cards.fortune(bx, { ...o, p: 0.12 });
     big.toBlob((b) => { blob = b; const im = $('save-img'); if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(b); im.alt = text; }, 'image/png');
     const old = document.querySelector('.backface'); old.replaceChildren(backOfCache(id));
     $('note').textContent = 'Новую открытку можно вытянуть завтра';
@@ -71,7 +76,7 @@
     $('said').textContent = 'Твое предсказание: ' + text; $('share').focus({ preventScroll: true });
     if (!calm) { // оживает после переворота; 30 кадров хватает и бережет батарею
       const t0 = performance.now() - 0.12 * seconds * 1000; let prev = 0;
-      const tick = (t) => { raf = requestAnimationFrame(tick); if (t - prev < 32 || document.hidden) return; prev = t; draw(live, id, { ...o, p: ((t - t0) / 1000 / seconds) % 1 }); };
+      const tick = (t) => { raf = requestAnimationFrame(tick); if (t - prev < 32 || document.hidden) return; prev = t; Cards.fortune(live, { ...o, p: ((t - t0) / 1000 / seconds) % 1 }); };
       raf = requestAnimationFrame(tick);
     }
   }
