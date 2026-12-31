@@ -1,5 +1,5 @@
 (async () => {
-  const $ = (id) => document.getElementById(id), { list, draw, W, H, seconds } = Cards, KEY = 'ny2027-2';
+  const $ = (id) => document.getElementById(id), { draw, W, H, seconds } = Cards, KEY = 'ny2027-2';
   const PREDICTIONS = window.PREDICTIONS.map((x) => `${window.LEAD(x)} ${x[1]}`.trim()), PICS = window.PREDICTIONS.map((x) => x[0]);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
@@ -11,20 +11,23 @@
   /* Счетчик: пустой запрос к своему же серверу, без имен и куки. new = первый раз в этом браузере, open = вытянуто предсказание. */
   const hit = (q) => fetch('hit.txt?' + q, { cache: 'no-store', keepalive: true }).catch(() => {});
   hit(mem.been ? 'visit' : 'visit&new'); mem.been = 1; store();
-  const drawn = () => mem.day === today && PREDICTIONS[mem.n] && list.some((c) => c.id === mem.card);
+  const drawn = () => mem.day === today && PREDICTIONS[mem.n];
 
   await Promise.race([Promise.all([Cards.ready(), Cards.fortuneReady()]), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
 
-  const table = $('table'), tilt = [-5, 3, -2, 6, 4, -6, 2, -3], lift = [6, -8, 4, -2, -6, 8, -4, 5];
-  const order = ['romb', 'shary', 'marka', 'klin', 'shashki', 'zvezda', 'goroh', 'poloska'].map((id) => list.find((c) => c.id === id));
+  const table = $('table'), tilt = [-5, 3, -2, 5, 4, -4, 2, -3], lift = [4, -5, 3, -2, -4, 5, -3, 4];
+  const order = [['arlekin', 'Арлекин'], ['nebo', 'Звездное небо'], ['marka', 'Полоска'], ['cheshuya', 'Чешуя'], ['shashki', 'Шашки'], ['karamel', 'Карамель'], ['goroh', 'Горох'], ['klinya', 'Клинья'],
+    ['duga', 'Дуги'], ['zigzag', 'Зигзаг'], ['kletka', 'Клетка'], ['romb', 'Ромб'], ['cirk', 'Цирк'], ['poloska', 'Красная полоска'], ['iskry', 'Искры'], ['leta', 'Лента']].map(([id, name]) => ({ id, name }));
+  // у кого сегодня выпала открытка, которой на столе больше нет, увидит свое предсказание под первой
+  if (mem.day === today && !order.some((c) => c.id === mem.card)) mem.card = order[0].id;
   const big = document.createElement('canvas'); big.width = W; big.height = H;
   const bx = big.getContext('2d');
   const backOf = (id, w) => { const c = document.createElement('canvas'); c.width = w; c.height = w * 1.4; draw(bx, id, { mode: 'back', p: 0.12 }); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height); return c; };
 
   const buttons = order.map((d, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.dataset.id = d.id;
-    b.style.cssText = `--r:${tilt[i]}deg;--y:${lift[i]}px;--i:${i};--fx:${(3.5 - i) * 40}px`;
-    b.append(backOf(d.id, 380)); b.addEventListener('click', () => pick(b, d.id)); table.append(b); return b;
+    b.style.cssText = `--r:${tilt[(i * 3) % 8]}deg;--y:${lift[(i * 5) % 8]}px;--i:${i};--fx:${(3.5 - (i % 8)) * 40}px`;
+    b.append(backOf(d.id, 340)); b.addEventListener('click', () => pick(b, d.id)); table.append(b); return b;
   });
   table.classList.add('deal');
 

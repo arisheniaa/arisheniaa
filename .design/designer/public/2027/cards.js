@@ -386,5 +386,5 @@
     grain(c); c.restore();
   }
   const ready = () => Promise.all(Object.entries(FONT).flatMap(([k, f]) => ['Ая', '27A'].map((t) => document.fonts.load(font(k, 40), t))));
-  root.Cards = { W, H, list, extra: [svet], draw, ready, colors: C, seconds: 6 };
+  root.Cards = { W, H, list, extra: [svet], draw, ready, star, rhomb, add: (d) => { byId[d.id] = d; }, colors: C, seconds: 6 };
 })(window);
